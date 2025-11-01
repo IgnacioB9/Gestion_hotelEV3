@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Usuarios - Administrador</title>
+    <link rel="stylesheet" href="../css/gestionUsuario.css">
+</head>
+<body>
+    <div class="header">
+        <h1>🏨 Sistema de Gestión Hotelera</h1>
+        <div class="user-info">
+            <span class="badge-admin">👤 Administrador</span>
+            <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="card">
+            <h2>Registrar Nuevo Encargado de Hotel</h2>
+            
+            <form>
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" placeholder="Ej: Juan Pérez González">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="ejemplo@hotel.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="username">Usuario</label>
+                    <input type="text" id="username" placeholder="usuario.encargado">
+                </div>
+                
+                <div class="form-group">
+                    <label for="pass">Contraseña Temporal</label>
+                    <input type="password" id="pass" placeholder="••••••••">
+                </div>
+                
+                <div class="form-group">
+                    <label>Rol Asignado</label>
+                    <div class="role-selector">
+                        <p>🏨 Encargado de Hotel</p>
+                        <small>Este es el único rol que puede ser asignado por el Administrador</small>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-register">Registrar Encargado</button>
+            </form>
+            
+            <div class="users-list">
+                <h3>Encargados Registrados</h3>
+                <div class="user-item">
+                    <div>
+                        <span>María González</span><br>
+                        <small>Encargado de Hotel - usuario: maria.gonzalez</small>
+                    </div>
+                </div>
+                <div class="user-item">
+                    <div>
+                        <span>Carlos Ramírez</span><br>
+                        <small>Encargado de Hotel - usuario: carlos.ramirez</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes y Visualización</title>
+    <link rel="stylesheet" href="../css/reporte.css">
+</head>
+<body>
+    <div class="header">
+        <h1>📊 Reportes y Estado del Hotel</h1>
+        <div>
+            <span class="badge-encargado">👤 Encargado de Hotel</span>
+            <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <div class="nav-menu">
+        <a href="gestionHabitacion.html" class="nav-btn">🏠 Habitaciones</a>
+        <a href="pasajerosyAsignacion.html" class="nav-btn">📝 Registro de Pasajeros</a>
+        <a href="reportes.html" class="nav-btn active">📊 Reportes</a>
+    </div>
+
+    <!-- SUB MENÚ DE NAVEGACIÓN -->
+    <div class="sub-nav-menu">
+        <button class="sub-nav-btn active" onclick="showSection('habitaciones')">
+            🏠 Estado de Habitaciones
+        </button>
+        <button class="sub-nav-btn" onclick="showSection('pasajeros')">
+            👥 Pasajeros Hospedados
+        </button>
+    </div>
+    
+    <div class="container">
+        <!-- SECCIÓN: ESTADO DE HABITACIONES -->
+        <div id="habitaciones-section" class="content-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🏨</div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Total Habitaciones</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">🔴</div>
+                    <div class="stat-value">7</div>
+                    <div class="stat-label">Habitaciones Ocupadas</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">🟢</div>
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Habitaciones Disponibles</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value">18</div>
+                    <div class="stat-label">Pasajeros Activos</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>🏠 Estado de Habitaciones</h2>
+                
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>Estado:</label>
+                        <select>
+                            <option value="todas">Todas</option>
+                            <option value="ocupadas">Ocupadas</option>
+                            <option value="disponibles">Disponibles</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Orientación:</label>
+                        <select>
+                            <option value="todas">Todas</option>
+                            <option value="mar">Vista al Mar</option>
+                            <option value="ciudad">Vista a la Ciudad</option>
+                            <option value="jardin">Vista al Jardín</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn-export">📥 Exportar Reporte</button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Habitación</th>
+                                <th>Capacidad</th>
+                                <th>Orientación</th>
+                                <th>Estado</th>
+                                <th>Pasajeros Actuales</th>
+                                <th>Fecha de Asignación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="room-number">101</span></td>
+                                <td>2 pasajeros</td>
+                                <td>Vista al Mar</td>
+                                <td><span class="status-badge status-occupied">Ocupada</span></td>
+                                <td>2</td>
+                                <td>28/10/2025 14:30</td>
+                            </tr>
+                            <tr>
+                                <td><span class="room-number">102</span></td>
+                                <td>3 pasajeros</td>
+                                <td>Vista a la Ciudad</td>
+                                <td><span class="status-badge status-occupied">Ocupada</span></td>
+                                <td>3</td>
+                                <td>30/10/2025 09:15</td>
+                            </tr>
+                            <tr>
+                                <td><span class="room-number">103</span></td>
+                                <td>2 pasajeros</td>
+                                <td>Vista al Jardín</td>
+                                <td><span class="status-badge status-available">Disponible</span></td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td><span class="room-number">201</span></td>
+                                <td>1 pasajero</td>
+                                <td>Vista al Jardín</td>
+                                <td><span class="status-badge status-occupied">Ocupada</span></td>
+                                <td>1</td>
+                                <td>30/10/2025 09:15</td>
+                            </tr>
+                            <tr>
+                                <td><span class="room-number">202</span></td>
+                                <td>4 pasajeros</td>
+                                <td>Vista al Mar</td>
+                                <td><span class="status-badge status-occupied">Ocupada</span></td>
+                                <td>4</td>
+                                <td>29/10/2025 16:45</td>
+                            </tr>
+                            <tr>
+                                <td><span class="room-number">203</span></td>
+                                <td>2 pasajeros</td>
+                                <td>Vista a la Ciudad</td>
+                                <td><span class="status-badge status-available">Disponible</span></td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td><span class="room-number">301</span></td>
+                                <td>2 pasajeros</td>
+                                <td>Vista al Mar</td>
+                                <td><span class="status-badge status-occupied">Ocupada</span></td>
+                                <td>2</td>
+                                <td>27/10/2025 11:20</td>
+                            </tr>
+                            <tr>
+                                <td><span class="room-number">302</span></td>
+                                <td>3 pasajeros</td>
+                                <td>Vista al Mar</td>
+                                <td><span class="status-badge status-occupied">Ocupada</span></td>
+                                <td>3</td>
+                                <td>30/10/2025 10:00</td>
+                            </tr>
+                            <tr>
+                                <td><span class="room-number">303</span></td>
+                                <td>1 pasajero</td>
+                                <td>Vista al Jardín</td>
+                                <td><span class="status-badge status-available">Disponible</span></td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td><span class="room-number">401</span></td>
+                                <td>4 pasajeros</td>
+                                <td>Vista al Mar</td>
+                                <td><span class="status-badge status-available">Disponible</span></td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td><span class="room-number">402</span></td>
+                                <td>2 pasajeros</td>
+                                <td>Vista a la Ciudad</td>
+                                <td><span class="status-badge status-occupied">Ocupada</span></td>
+                                <td>2</td>
+                                <td>28/10/2025 13:00</td>
+                            </tr>
+                            <tr>
+                                <td><span class="room-number">403</span></td>
+                                <td>1 pasajero</td>
+                                <td>Vista al Jardín</td>
+                                <td><span class="status-badge status-available">Disponible</span></td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: PASAJEROS HOSPEDADOS -->
+        <div id="pasajeros-section" class="content-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value">11</div>
+                    <div class="stat-label">Total Pasajeros</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Responsables</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">🏠</div>
+                    <div class="stat-value">7</div>
+                    <div class="stat-label">Habitaciones con Pasajeros</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-value">2.6</div>
+                    <div class="stat-label">Promedio Pasajeros/Habitación</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>👥 Pasajeros Hospedados Actualmente</h2>
+                
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>Buscar:</label>
+                        <input type="text" placeholder="Nombre o RUT..." style="padding: 8px 12px; border: 2px solid #e0e0e0; border-radius: 6px; width: 250px;">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Habitación:</label>
+                        <select>
+                            <option value="todas">Todas</option>
+                            <option value="101">101</option>
+                            <option value="102">102</option>
+                            <option value="201">201</option>
+                            <option value="202">202</option>
+                            <option value="301">301</option>
+                            <option value="302">302</option>
+                            <option value="402">402</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn-export">📥 Exportar Lista</button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre Completo</th>
+                                <th>RUT</th>
+                                <th>Habitación Asignada</th>
+                                <th>Responsable</th>
+                                <th>Fecha de Entrada</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>María Fernanda López Torres</td>
+                                <td>18.234.567-8</td>
+                                <td>-</td>
+                                <td>
+                                    <span class="badge-responsible">⭐ RESPONSABLE</span>
+                                    <span class="badge-not-lodged">No alojado</span>
+                                </td>
+                                <td>30/10/2025 09:15</td>
+                            </tr>
+                            <tr>
+                                <td>Pedro Antonio González Muñoz</td>
+                                <td>16.345.678-9</td>
+                                <td><span class="room-number">102</span></td>
+                                <td>-</td>
+                                <td>30/10/2025 09:15</td>
+                            </tr>
+                            <tr>
+                                <td>Ana María Rodríguez Silva</td>
+                                <td>19.456.789-0</td>
+                                <td><span class="room-number">102</span></td>
+                                <td>-</td>
+                                <td>30/10/2025 09:15</td>
+                            </tr>
+                            <tr>
+                                <td>Carlos Alberto Fernández Castro</td>
+                                <td>17.567.890-1</td>
+                                <td><span class="room-number">102</span></td>
+                                <td>-</td>
+                                <td>30/10/2025 09:15</td>
+                            </tr>
+                            <tr>
+                                <td>Laura Isabel Martínez Pinto</td>
+                                <td>20.678.901-2</td>
+                                <td><span class="room-number">201</span></td>
+                                <td>-</td>
+                                <td>30/10/2025 09:15</td>
+                            </tr>
+                            <tr>
+                                <td>Roberto Silva Contreras</td>
+                                <td>15.234.567-3</td>
+                                <td><span class="room-number">101</span></td>
+                                <td><span class="badge-responsible">⭐ RESPONSABLE</span></td>
+                                <td>28/10/2025 14:30</td>
+                            </tr>
+                            <tr>
+                                <td>Patricia Muñoz Herrera</td>
+                                <td>16.789.012-4</td>
+                                <td><span class="room-number">101</span></td>
+                                <td>-</td>
+                                <td>28/10/2025 14:30</td>
+                            </tr>
+                            <tr>
+                                <td>Jorge Luis Ramírez Soto</td>
+                                <td>14.567.890-5</td>
+                                <td><span class="room-number">202</span></td>
+                                <td><span class="badge-responsible">⭐ RESPONSABLE</span></td>
+                                <td>29/10/2025 16:45</td>
+                            </tr>
+                            <tr>
+                                <td>Claudia Andrea Torres Vega</td>
+                                <td>17.890.123-6</td>
+                                <td><span class="room-number">202</span></td>
+                                <td>-</td>
+                                <td>29/10/2025 16:45</td>
+                            </tr>
+                            <tr>
+                                <td>Fernando José Castro Rojas</td>
+                                <td>19.012.345-7</td>
+                                <td><span class="room-number">202</span></td>
+                                <td>-</td>
+                                <td>29/10/2025 16:45</td>
+                            </tr>
+                            <tr>
+                                <td>Valentina Paz Morales León</td>
+                                <td>21.345.678-8</td>
+                                <td><span class="room-number">202</span></td>
+                                <td>-</td>
+                                <td>29/10/2025 16:45</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

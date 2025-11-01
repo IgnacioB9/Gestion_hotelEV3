@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Habitaciones</title>
+    <link rel="stylesheet" href="../css/gestionHabitacion.css">
+</head>
+<body>
+    <div id="encargadoScreen" class="screen">
+        <div class="header">
+            <h1>🏨 Gestión de Habitaciones</h1>
+            <div>
+                <span class="badge-encargado">👤 Encargado de Hotel</span>
+                <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+            </div>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="gestionHabitacion.html" class="nav-btn active">🏠 Habitaciones</a>
+            <a href="pasajerosyAsignacion.html" class="nav-btn">📝 Registro de Pasajeros</a>
+            <a href="reportes.html" class="nav-btn">📊 Reportes</a>
+        </div>
+        
+        <div class="container">
+            <div class="grid">
+                <div class="card">
+                    <h2>Registrar Nueva Habitación</h2>
+                    
+                    <form>
+                        <div class="form-group">
+                            <label for="numero">Número de Habitación *</label>
+                            <input type="text" id="numero" placeholder="Ej: 101, 201A">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="capacidad">Capacidad Máxima de Pasajeros *</label>
+                            <input type="number" id="capacidad" placeholder="Ej: 2" min="1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="orientacion">Orientación *</label>
+                            <select id="orientacion">
+                                <option value="">Seleccione una orientación</option>
+                                <option value="mar">Vista al Mar</option>
+                                <option value="ciudad">Vista a la Ciudad</option>
+                                <option value="jardin">Vista al Jardín</option>
+                                <option value="piscina">Vista a la Piscina</option>
+                                <option value="interior">Interior</option>
+                            </select>
+                        </div>
+                        
+                        <div class="alert">
+                            ℹ️ El número de habitación debe ser único en el sistema
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Registrar Habitación</button>
+                    </form>
+                </div>
+                
+                <div class="card">
+                    <h2>Habitaciones Registradas</h2>
+                    <div class="room-list">
+                        <div class="room-item">
+                            <div class="room-number">101</div>
+                            <div class="room-details">
+                                <p><strong>Capacidad:</strong> 2 pasajeros</p>
+                                <p><strong>Orientación:</strong> Vista al Mar</p>
+                                <span class="status-badge status-available">Disponible</span>
+                            </div>
+                            <div class="room-actions">
+                                <button class="btn-edit">✏️ Editar</button>
+                                <button class="btn-delete">🗑️ Eliminar</button>
+                            </div>
+                        </div>
+                        
+                        <div class="room-item">
+                            <div class="room-number">102</div>
+                            <div class="room-details">
+                                <p><strong>Capacidad:</strong> 3 pasajeros</p>
+                                <p><strong>Orientación:</strong> Vista a la Ciudad</p>
+                                <span class="status-badge status-occupied">Ocupada - 3 pasajeros</span>
+                            </div>
+                            <div class="room-actions">
+                                <button class="btn-edit">✏️ Editar</button>
+                                <button class="btn-delete disabled" title="No se puede eliminar: habitación con pasajeros activos">🗑️ Eliminar</button>
+                            </div>
+                        </div>
+                        
+                        <div class="room-item">
+                            <div class="room-number">201</div>
+                            <div class="room-details">
+                                <p><strong>Capacidad:</strong> 1 pasajero</p>
+                                <p><strong>Orientación:</strong> Vista al Jardín</p>
+                                <span class="status-badge status-available">Disponible</span>
+                            </div>
+                            <div class="room-actions">
+                                <button class="btn-edit">✏️ Editar</button>
+                                <button class="btn-delete">🗑️ Eliminar</button>
+                            </div>
+                        </div>
+                        
+                        <div class="room-item">
+                            <div class="room-number">202</div>
+                            <div class="room-details">
+                                <p><strong>Capacidad:</strong> 4 pasajeros</p>
+                                <p><strong>Orientación:</strong> Vista al Mar</p>
+                                <span class="status-badge status-occupied">Ocupada - 4 pasajeros</span>
+                            </div>
+                            <div class="room-actions">
+                                <button class="btn-edit">✏️ Editar</button>
+                                <button class="btn-delete disabled" title="No se puede eliminar: habitación con pasajeros activos">🗑️ Eliminar</button>
+                            </div>
+                        </div>
+                        
+                        <div class="room-item">
+                            <div class="room-number">301</div>
+                            <div class="room-details">
+                                <p><strong>Capacidad:</strong> 2 pasajeros</p>
+                                <p><strong>Orientación:</strong> Vista a la Piscina</p>
+                                <span class="status-badge status-available">Disponible</span>
+                            </div>
+                            <div class="room-actions">
+                                <button class="btn-edit">✏️ Editar</button>
+                                <button class="btn-delete">🗑️ Eliminar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../js/script.js"></script>
+</body>
+</html>

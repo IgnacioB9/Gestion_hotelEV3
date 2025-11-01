@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Pasajeros</title>
+    <link rel="stylesheet" href="../css/pasajeroyAsignacion.css">
+</head>
+<body>
+    <div class="header">
+        <h1>🏨 Registro de Pasajeros y Asignación de Habitaciones</h1>
+        <div>
+            <span class="badge-encargado">👤 Encargado de Hotel</span>
+            <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <div class="nav-menu">
+        <a href="gestionHabitacion.html" class="nav-btn">🏠 Habitaciones</a>
+        <a href="pasajerosyAsignacion.html" class="nav-btn active">📝 Registro de Pasajeros</a>
+        <a href="reportes.html" class="nav-btn">📊 Reportes</a>
+    </div>
+
+    <!-- SUB MENÚ DE NAVEGACIÓN -->
+    <div class="sub-nav-menu">
+        <button class="sub-nav-btn active" onclick="showSection('registro')">
+            📝 Registro de Pasajeros
+        </button>
+        <button class="sub-nav-btn" onclick="showSection('asignacion')">
+            🛏️ Asignación de Habitaciones
+        </button>
+    </div>
+    
+    <div class="container">
+        <!-- SECCIÓN: REGISTRO DE PASAJEROS -->
+        <div id="registro-section" class="content-section active">
+            <div class="card">
+                <h2>📋 Agregar Pasajeros</h2>
+                
+                <div class="alert alert-info">
+                    ℹ️ <strong>Importante:</strong> Primero registre todos los pasajeros. Luego podrá asignarlos a las habitaciones. Costo: $20.000 por pasajero.
+                </div>
+                
+                <div class="section">
+                    <h3>Datos del Pasajero</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre">Nombre Completo *</label>
+                            <input type="text" id="nombre" placeholder="Ej: Juan Carlos Pérez González">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="rut">RUT *</label>
+                            <input type="text" id="rut" placeholder="Ej: 12.345.678-9">
+                        </div>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="responsable">
+                        <label for="responsable" style="margin: 0;">⭐ Marcar como Pasajero Responsable</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="alojado">
+                        <label for="alojado" style="margin: 0;">🛏️ Se alojará en una de las habitaciones</label>
+                    </div>
+                    
+                    <button class="btn-add" style="margin-top: 15px;">➕ Agregar Pasajero</button>
+                </div>
+                
+                <div class="section">
+                    <h3>Pasajeros Registrados</h3>
+                    
+                    <div class="passenger-list">
+                        <div class="passenger-item responsible">
+                            <div class="passenger-info">
+                                <p><strong>María Fernanda López Torres</strong></p>
+                                <p>RUT: 18.234.567-8</p>
+                                <span class="badge badge-responsible">⭐ RESPONSABLE</span>
+                                <span class="badge badge-not-lodged">No se aloja</span>
+                            </div>
+                            <div class="passenger-actions">
+                                <button class="btn-edit">✏️ Editar</button>
+                                <button class="btn-remove">❌ Quitar</button>
+                            </div>
+                        </div>
+                        
+                        <div class="passenger-item">
+                            <div class="passenger-info">
+                                <p><strong>Pedro Antonio González Muñoz</strong></p>
+                                <p>RUT: 16.345.678-9</p>
+                            </div>
+                            <div class="passenger-actions">
+                                <button class="btn-edit">✏️ Editar</button>
+                                <button class="btn-remove">❌ Quitar</button>
+                            </div>
+                        </div>
+                        
+                        <div class="passenger-item">
+                            <div class="passenger-info">
+                                <p><strong>Ana María Rodríguez Silva</strong></p>
+                                <p>RUT: 19.456.789-0</p>
+                            </div>
+                            <div class="passenger-actions">
+                                <button class="btn-edit">✏️ Editar</button>
+                                <button class="btn-remove">❌ Quitar</button>
+                            </div>
+                        </div>
+                        
+                        <div class="passenger-item">
+                            <div class="passenger-info">
+                                <p><strong>Carlos Alberto Fernández Castro</strong></p>
+                                <p>RUT: 17.567.890-1</p>
+                            </div>
+                            <div class="passenger-actions">
+                                <button class="btn-edit">✏️ Editar</button>
+                                <button class="btn-remove">❌ Quitar</button>
+                            </div>
+                        </div>
+                        
+                        <div class="passenger-item">
+                            <div class="passenger-info">
+                                <p><strong>Laura Isabel Martínez Pinto</strong></p>
+                                <p>RUT: 20.678.901-2</p>
+                            </div>
+                            <div class="passenger-actions">
+                                <button class="btn-edit">✏️ Editar</button>
+                                <button class="btn-remove">❌ Quitar</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- SECCIÓN: ASIGNACIÓN DE HABITACIONES -->
+        <div id="asignacion-section" class="content-section">
+            <div class="card">
+                <h2>🛏️ Asignación de Habitaciones</h2>
+                
+                <div class="alert alert-warning">
+                    ⚠️ Pasajeros a alojar: 4 (el responsable no se aloja). Se necesitan habitaciones que sumen exactamente 4 pasajeros.
+                </div>
+                
+                <div class="section">
+                    <h3>Habitaciones Asignadas</h3>
+                    
+                    <div class="room-assignment">
+                        <h4>Habitación 102 - Vista a la Ciudad</h4>
+                        <p><strong>Capacidad:</strong> 3 pasajeros</p>
+                        <p><strong>Pasajeros asignados:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 5px;">
+                            <li>Pedro Antonio González Muñoz</li>
+                            <li>Ana María Rodríguez Silva</li>
+                            <li>Carlos Alberto Fernández Castro</li>
+                        </ul>
+                        <p style="margin-top: 10px; color: #1976d2;"><strong>Costo:</strong> $60.000 (3 pasajeros × $20.000)</p>
+                        
+                        <div class="room-actions" style="margin-top: 10px;">
+                            <button class="btn-edit">✏️ Editar Habitación</button>
+                            <button class="btn-remove">❌ Remover Habitación</button>
+                        </div>
+                    </div>
+                    
+                    <div class="room-assignment">
+                        <h4>Habitación 201 - Vista al Jardín</h4>
+                        <p><strong>Capacidad:</strong> 1 pasajero</p>
+                        <p><strong>Pasajeros asignados:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 5px;">
+                            <li>Laura Isabel Martínez Pinto</li>
+                        </ul>
+                        <p style="margin-top: 10px; color: #1976d2;"><strong>Costo:</strong> $20.000 (1 pasajero × $20.000)</p>
+                        <div class="room-actions" style="margin-top: 10px;">
+                            <button class="btn-edit">✏️ Editar Habitación</button>
+                            <button class="btn-remove">❌ Remover Habitación</button>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-add">➕ Agregar Otra Habitación</button>
+                </div>
+                
+                <div class="cost-summary">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">💰 Resumen de Costos</h3>
+                    <div class="cost-item">
+                        <span>Habitación 102 (3 pasajeros):</span>
+                        <span>$60.000</span>
+                    </div>
+                    <div class="cost-item">
+                        <span>Habitación 201 (1 pasajero):</span>
+                        <span>$20.000</span>
+                    </div>
+                    <div class="cost-item">
+                        <span>Total de pasajeros alojados:</span>
+                        <span>4</span>
+                    </div>
+                    <div class="cost-total">
+                        <span>TOTAL A PAGAR:</span>
+                        <span>$80.000</span>
+                    </div>
+                    <p style="margin-top: 10px; color: #666; font-size: 12px;">
+                        📅 Fecha y hora de asignación: Se registrará automáticamente al confirmar
+                    </p>
+                </div>
+                
+                <button class="btn-primary">✅ Confirmar Reserva y Asignar Habitaciones</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>
